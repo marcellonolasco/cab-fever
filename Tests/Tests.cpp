@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 // Checks the audio path of the plugin and, with --shot <file>, saves a picture of its window.
 #include "PluginEditor.h"
 #include "PluginProcessor.h"

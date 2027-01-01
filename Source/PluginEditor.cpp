@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 #include "PluginEditor.h"
 
 using namespace juce;
@@ -273,8 +274,9 @@ void CabFeverEditor::settingsMenu()
         size.addItem (String (z) + " %", true, proc.zoomPercent == z, [this, z] { setSize (W * z / 100, H * z / 100); });
     m.addSubMenu ("Window size", size);
     m.addItem ("Show preset folder", [] { CabFeverProcessor::presetFolder().createDirectory(); CabFeverProcessor::presetFolder().revealToUser(); });
+    m.addItem ("Source code and licence (AGPLv3)", [] { URL ("https://github.com/marcellonolasco/cab-fever").launchInDefaultBrowser(); });
     m.addSeparator();
-    m.addItem (String (JucePlugin_Name) + " " + JucePlugin_VersionString, false, false, nullptr);
+    m.addItem (String (JucePlugin_Name) + " " + JucePlugin_VersionString + ", by Marcello Nolasco", false, false, nullptr);
     m.setLookAndFeel (&look);
     m.showMenuAsync (PopupMenu::Options().withTargetComponent (settings));
 }

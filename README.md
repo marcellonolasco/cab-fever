@@ -33,7 +33,17 @@ Input > NAM > Mic A + Mic B > HPF, LPF, Low, Mid, High > Room > Cab Level > Outp
 
 No começo do `CMakeLists.txt`.
 
-## Licenças
+## Licença
 
-- JUCE 9: AGPLv3 ou licença comercial da JUCE. Para distribuir o plugin com código fechado, veja https://juce.com/get-juce
-- NeuralAmpModelerCore: MIT. Eigen: MPL 2.0. nlohmann/json: MIT. Fonte Inter: SIL OFL 1.1 (`Assets/Inter-LICENSE.txt`).
+Copyright (C) 2027 Marcello Nolasco. Software livre sob a [GNU AGPL versão 3](LICENSE), sem garantia.
+Os créditos e as licenças do JUCE, NeuralAmpModelerCore, Eigen, nlohmann/json, Inter e outros estão em
+[THIRD-PARTY.txt](THIRD-PARTY.txt). A arte da janela é original, desenhada por `Assets/source/render_background.py`.
+
+Cab Fever não tem ligação com os fabricantes de amplificadores, caixas ou plugins citados em nomes de arquivos IR ou NAM.
+
+## English
+
+Cab Fever is a free stereo impulse response loader with a NAM (A1 and A2) player, as VST3, AU (Mac) and app.
+macOS 10.15 or later, Intel and Apple Silicon. Windows 11, 64-bit. The installers are not signed: on a Mac, after the
+warning, go to System Settings > Privacy & Security > Open Anyway; on Windows, More info > Run anyway.
+To build it, run `build-mac.command` or see `.github/workflows/build.yml`.

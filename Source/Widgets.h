@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <BinaryData.h>
@@ -337,7 +338,7 @@ public:
 private:
     static constexpr float travel = 108.0f;
     float direction() const { return side == 0 ? -1.0f : 1.0f; }
-    void move() { setCentrePosition (juce::roundToInt ((side == 0 ? 404.0f : 715.0f) + direction() * pos * travel), 312); }
+    void move() { setCentrePosition (juce::roundToInt ((side == 0 ? 408.5f : 711.5f) + direction() * pos * travel), 312); }
 
     int side;
     float pos = 0.5f, dist = 2.0f, start = 0.5f;

@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 #include "NamSlot.h"
 #include <NAM/container.h>
 #include <NAM/convnet.h>

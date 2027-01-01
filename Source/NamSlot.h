@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <memory>

@@ -1,0 +1,17 @@
+﻿Cab Fever is free software. Copyright (C) 2027 Marcello Nolasco.
+
+You may use, share and change it under the GNU Affero General Public License, version 3. It comes with no warranty.
+
+Source code: https://github.com/marcellonolasco/cab-fever
+
+The licence and the credits of the software it includes are installed with it.
+
+----------
+
+Cab Fever é software livre. Copyright (C) 2027 Marcello Nolasco.
+
+Você pode usar, compartilhar e modificar segundo a GNU Affero General Public License, versão 3. Não há garantia.
+
+Código-fonte: https://github.com/marcellonolasco/cab-fever
+
+A licença e os créditos do software incluído são instalados junto.

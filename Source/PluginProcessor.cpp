@@ -1,3 +1,4 @@
+// Cab Fever. Copyright (C) 2027 Marcello Nolasco. SPDX-License-Identifier: AGPL-3.0-only
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
@@ -11,6 +12,11 @@ CabFeverProcessor::CabFeverProcessor()
                                        .withOutput ("Output", AudioChannelSet::stereo(), true)),
       params (*this, nullptr, "CABFEVER", createParameterLayout())
 {
+    // The first builds had another maker's name: bring their presets along.
+    const auto now = presetFolder(), before = now.getParentDirectory().getParentDirectory().getSiblingFile ("Cab Fever Audio")
+                                                 .getChildFile (JucePlugin_Name).getChildFile ("Presets");
+    if (! now.exists() && before.isDirectory()) before.copyDirectoryTo (now);
+
     auto p = [this] (const String& id) { auto* v = params.getRawParameterValue (id); jassert (v != nullptr); return v; };
     pInput = p (ID::input);     pOutput = p (ID::output);     pStereo = p (ID::stereo);
     pNamOn = p (ID::namOn);     pNamGain = p (ID::namGain);   pNamLevel = p (ID::namLevel);

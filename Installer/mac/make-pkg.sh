@@ -2,7 +2,7 @@
 # Junta VST3, AU e app num instalador: make-pkg.sh <pasta Release do build> <arquivo .pkg>
 set -euo pipefail
 REL="$1"; OUT="$2"; HERE="$(cd "$(dirname "$0")" && pwd)"
-NAME="Cab Fever"; ID="com.cabfeveraudio.cabfever"
+NAME="Cab Fever"; ID="com.marcellonolasco.cabfever"
 VERSION="$(sed -n 's/^project(CabFever VERSION \([0-9.]*\).*/\1/p' "$HERE/../../CMakeLists.txt")"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 
@@ -10,6 +10,9 @@ parte() {  # nome, arquivo de origem, pasta de destino
   local root="$T/$1"
   mkdir -p "$root$3"
   ditto "$2" "$root$3/$(basename "$2")"
+  mkdir -p "$root$3/$(basename "$2")/Contents/Resources"
+  cp "$HERE/../../LICENSE" "$root$3/$(basename "$2")/Contents/Resources/LICENSE.txt"
+  cp "$HERE/../../THIRD-PARTY.txt" "$root$3/$(basename "$2")/Contents/Resources/"
   codesign --force --deep --sign - "$root$3/$(basename "$2")"
   # Sem isto, o instalador pode atualizar outra cópia que encontre no disco em vez de instalar no lugar certo.
   pkgbuild --analyze --root "$root" "$T/$1.plist" >/dev/null
@@ -26,6 +29,7 @@ cat > "$T/distribution.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
   <title>$NAME $VERSION</title>
+  <readme file="notice.html" mime-type="text/html"/>
   <options customize="always" require-scripts="false" hostArchitectures="$ARCHS"/>
   <volume-check><allowed-os-versions><os-version min="$MIN"/></allowed-os-versions></volume-check>
   <choices-outline><line choice="vst3"/><line choice="au"/><line choice="app"/></choices-outline>
@@ -37,5 +41,5 @@ cat > "$T/distribution.xml" <<XML
   <pkg-ref id="$ID.app" version="$VERSION">app.pkg</pkg-ref>
 </installer-gui-script>
 XML
-productbuild --distribution "$T/distribution.xml" --package-path "$T" "$OUT"
+productbuild --distribution "$T/distribution.xml" --package-path "$T" --resources "$HERE" "$OUT"
 echo "Instalador pronto: $OUT"

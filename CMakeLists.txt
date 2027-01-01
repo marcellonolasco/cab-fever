@@ -18,8 +18,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # ---- The name of the plugin: change it here. The two codes identify it to the DAWs, so do not
 # ---- change them once people have projects that use the plugin.
 set(PLUGIN_NAME    "Cab Fever")
-set(PLUGIN_COMPANY "Cab Fever Audio")
-set(PLUGIN_BUNDLE  "com.cabfeveraudio.cabfever")
+set(PLUGIN_COMPANY "Marcello Nolasco")
+set(PLUGIN_BUNDLE  "com.marcellonolasco.cabfever")
 set(COMPANY_CODE   CbFv)
 set(PLUGIN_CODE    Cab1)
 
@@ -77,6 +77,8 @@ juce_add_plugin(CabFever
     BUNDLE_ID "${PLUGIN_BUNDLE}"
     PLUGIN_MANUFACTURER_CODE ${COMPANY_CODE}
     PLUGIN_CODE ${PLUGIN_CODE}
+    COMPANY_WEBSITE "https://github.com/marcellonolasco/cab-fever"
+    COMPANY_COPYRIGHT "Copyright (C) 2027 Marcello Nolasco. AGPL-3.0."
     DESCRIPTION "Stereo impulse response and NAM loader"
     FORMATS ${FORMATS}
     VST3_CATEGORIES Fx Simulator
