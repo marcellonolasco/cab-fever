@@ -4,18 +4,31 @@
 #include <NAM/get_dsp.h>
 #include <NAM/linear.h>
 #include <NAM/lstm.h>
+#include <NAM/model_config.h>
 #include <NAM/sequential.h>
 #include <NAM/wavenet/model.h>
 #include "Resampler.h"
+#include <mutex>
 
-// Each architecture registers itself from a static object in its own source file. Naming one function of
-// each file keeps the linker from discarding them when the plugin code is packed in a static library.
-static void keepArchitectures()
+// The engine registers each architecture from a static object in that architecture's source file. Linkers drop those
+// objects when the code comes from a static library, so the ones that are missing are registered here.
+static void registerArchitectures()
 {
-    using Fn = std::unique_ptr<nam::ModelConfig> (*) (const nlohmann::json&, double);
-    static volatile Fn keep[] { nam::container::create_config, nam::convnet::create_config, nam::linear::create_config,
-                                nam::lstm::create_config, nam::sequential::create_config, nam::wavenet::create_config };
-    juce::ignoreUnused (keep[0]);
+    static std::once_flag once;
+    std::call_once (once, []
+    {
+        auto& registry = nam::ConfigParserRegistry::instance();
+        auto add = [&registry] (const char* name, nam::ConfigParserFunction create)
+        {
+            if (! registry.has (name)) registry.registerParser (name, std::move (create));
+        };
+        add ("SlimmableContainer", nam::container::create_config);
+        add ("WaveNet", nam::wavenet::create_config);
+        add ("LSTM", nam::lstm::create_config);
+        add ("ConvNet", nam::convnet::create_config);
+        add ("Linear", nam::linear::create_config);
+        add ("Sequential", nam::sequential::create_config);
+    });
 }
 
 struct NamSlot::Model
@@ -58,7 +71,7 @@ struct NamSlot::Model
     }
 };
 
-NamSlot::NamSlot()  { keepArchitectures(); }
+NamSlot::NamSlot()  { registerArchitectures(); }
 NamSlot::~NamSlot() = default;
 
 void NamSlot::prepare (double sampleRate, int maxBlock)
