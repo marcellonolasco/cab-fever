@@ -1,0 +1,60 @@
+name: Installers
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (Apple Silicon and Intel)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCABFEVER_TESTS=ON
+          cmake --build build --config Release --parallel 4
+      - name: Test
+        run: $(find build -name CabFeverTests -type f -perm +111 | head -1)
+      - name: Make the installer
+        run: bash Installer/mac/make-pkg.sh build/CabFever_artefacts/Release Cab-Fever-macOS.pkg
+      - name: Install it and validate the AU
+        run: |
+          sudo installer -pkg Cab-Fever-macOS.pkg -target /
+          ls -d "/Library/Audio/Plug-Ins/VST3/Cab Fever.vst3" "/Applications/Cab Fever.app"
+          sudo killall -9 AudioComponentRegistrar || true
+          sleep 5
+          auval -v aufx Cab1 CbFv
+      - uses: actions/upload-artifact@v4
+        with: { name: Cab-Fever-macOS, path: Cab-Fever-macOS.pkg, if-no-files-found: error }
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -B build -A x64 -DCABFEVER_TESTS=ON
+          if ($LASTEXITCODE) { exit 1 }
+          cmake --build build --config Release --parallel 4
+          exit $LASTEXITCODE
+      - name: Test
+        run: |
+          $t = Get-ChildItem build -Recurse -Filter CabFeverTests.exe | Select-Object -First 1
+          & $t.FullName
+          exit $LASTEXITCODE
+      - name: Make the installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          $version = (Select-String -Path CMakeLists.txt -Pattern '^project\(CabFever VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          & $iscc "/DAppVersion=$version" "/DRelease=$PWD\build\CabFever_artefacts\Release" "/O$PWD\out" Installer\windows\CabFever.iss
+          exit $LASTEXITCODE
+      - name: Install it
+        run: |
+          $setup = (Get-ChildItem out\*.exe)[0].FullName
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($p.ExitCode) { exit $p.ExitCode }
+          Get-Item "$env:CommonProgramFiles\VST3\Cab Fever.vst3\Contents\x86_64-win\Cab Fever.vst3", "$env:ProgramFiles\Cab Fever\Cab Fever.exe"
+      - uses: actions/upload-artifact@v4
+        with: { name: Cab-Fever-Windows, path: out/*.exe, if-no-files-found: error }
